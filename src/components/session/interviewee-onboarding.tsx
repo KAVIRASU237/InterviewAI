@@ -778,7 +778,7 @@ function MicCheck({ done, onDone, language, allowSkip = true }: { done: boolean;
 
     relayConnectorRef.current = connector;
     // Start capturing immediately and buffer while the relay establishes its
-    // upstream ASR session. This prevents speech at the phase boundary from
+    // active ASR session. This prevents speech at the phase boundary from
     // being lost and makes "Listening" mean the whole pipeline is ready.
     void startMicCapture();
     void connector.connect().catch(() => {

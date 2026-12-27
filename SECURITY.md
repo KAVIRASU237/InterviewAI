@@ -6,8 +6,8 @@ The following versions of InterviewAI are currently supported with security upda
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 0.3.x   | Yes                |
-| < 0.3   | No                 |
+| 0.1.x   | Yes                |
+| < 0.1   | No                 |
 
 ## Reporting a Vulnerability
 
@@ -40,19 +40,17 @@ on patched versions while their parent packages still request older versions.
 Browser tests cover the whiteboard, Mermaid conversion, and Mermaid math rendering
 to check compatibility with these overrides.
 
-### Local fix for the unpatched upstream braces advisory
+### Patched braces dependency
 
-Upstream `braces@3.0.3` is affected by
+`braces@3.0.3` is affected by
 [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm): deeply nested
-brace patterns can exhaust the JavaScript stack. As of October 14, 2026, there is
-no patched upstream release.
+brace patterns can exhaust the JavaScript stack. No patched release is available.
 
-InterviewAI carries a private local fork, `@interview-ai/braces@3.0.3-interview-ai.1`, in
-[`vendor/braces`](vendor/braces/README.md). It contains the original MIT-licensed
-runtime plus the reviewed depth guards proposed in upstream PR #87. The root
-`braces` dependency and override route every globbing/watcher consumer to this
-patched copy. The fork has a distinct name and version, with recorded source
-integrity and patch provenance.
+InterviewAI ships a locally patched build in
+[`vendor/braces`](vendor/braces/README.md), installed as
+`@interview-ai/braces@3.0.3-interview-ai.1`. The root `braces` dependency and
+override route globbing/watcher consumers to this patched copy. Its MIT license
+is retained in `vendor/braces/LICENSE`.
 
 The patch limits brace/parenthesis nesting and AST traversal to 100 containers,
 rejects cyclic parent references during expansion, and prevents options from
@@ -62,8 +60,6 @@ globs, and a process with a smaller JavaScript stack. Clean installs use the
 repository's `install-links=true` npm setting.
 
 Run `npm run audit:dependencies` against the official npm registry; CI also runs
-this audit. The local fork is not covered by the public registry advisory feed,
-so the attack regression tests remain required even when the registry audit is
-clean. Do not remove the fork until an upstream fixed release passes those same
-tests. See the vendor README for source integrity, patch provenance, and the
-removal procedure.
+this audit. The local patched build is not covered by the public registry advisory
+feed, so the regression tests remain required even when the registry audit is
+clean. Do not remove the patch until a fixed release passes those same tests.

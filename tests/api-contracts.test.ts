@@ -69,7 +69,7 @@ test("REST feature contracts: authorization, ownership, previews, completion and
     const { PATCH: candidate } = await import("../src/app/api/v1/interviews/[id]/candidates/[candidateId]/route");
     const params = { params: Promise.resolve({ id: "interview", candidateId: "item" }) };
     let key = 0;
-    const req = (body?: unknown, query = "") => new Request(`http://localhost/test${query}`, { method: body === undefined ? "GET" : "POST", headers: { authorization: `Bearer dlv_contract_${key++}`, "content-type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+    const req = (body?: unknown, query = "") => new Request(`http://localhost/test${query}`, { method: body === undefined ? "GET" : "POST", headers: { authorization: `Bearer iai_contract_${key++}`, "content-type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
     await t.test("all new routes reject missing authentication without service work", async () => {
       for (const handler of [report, practice, list, end, candidate]) assert.equal((await handler(new Request("http://localhost/test"), params)).status, 401);
       assert.equal(calls.length, 0);
@@ -109,7 +109,7 @@ test("REST feature contracts: authorization, ownership, previews, completion and
       const before = calls.length;
       for (const handler of [end]) {
         for (const body of [null, {}, { ids: [] }, { ids: Array(101).fill("item") }, { ids: ["item"], dryRun: "false" }]) assert.equal((await handler(req(body), params)).status, 400);
-        assert.equal((await handler(new Request("http://localhost/test", { method: "POST", headers: { authorization: `Bearer dlv_bad_${key++}` }, body: "{" }), params)).status, 400);
+        assert.equal((await handler(new Request("http://localhost/test", { method: "POST", headers: { authorization: `Bearer iai_bad_${key++}` }, body: "{" }), params)).status, 400);
       }
       for (const body of [{}, { birthday: "2026-02-30" }, { email: "bad" }, { graduationYear: 1.5 }]) assert.equal((await candidate(req(body), params)).status, 400);
       role = "VIEWER";

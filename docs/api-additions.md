@@ -1,6 +1,6 @@
 # Developer API additions
 
-Use your deployment's `/api/v1` base URL and `Authorization: Bearer dlv_...`. The complete schema is served at `/api/v1/openapi.json`.
+Use your deployment's `/api/v1` base URL and `Authorization: Bearer iai_...`. The complete schema is served at `/api/v1/openapi.json`.
 
 | Method | Path | Behavior |
 | --- | --- | --- |

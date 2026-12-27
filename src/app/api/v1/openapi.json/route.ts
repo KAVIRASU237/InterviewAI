@@ -13,7 +13,7 @@ const spec = {
 
 **Base URL:** Use the path \`/api/v1\` on your self-hosted deployment (for example \`https://your-host.example/api/v1\`).
 
-**Authentication:** Send your developer key in the \`Authorization\` header as a Bearer token: \`Authorization: Bearer dlv_xxx\`. Keys are organization-scoped; list and mutation operations only apply to projects your key can access.
+**Authentication:** Send your developer key in the \`Authorization\` header as a Bearer token: \`Authorization: Bearer iai_xxx\`. Keys are organization-scoped; list and mutation operations only apply to projects your key can access.
 
 **Typical interview workflow**
 
@@ -582,7 +582,7 @@ To run an interview: 1. Create interview (\`POST /interviews\`), 2. Add question
         scheme: "bearer",
         bearerFormat: "InterviewAI developer key",
         description:
-          "Use a developer API key with the `dlv_` prefix. Example: `Authorization: Bearer dlv_your_key_here`. Keys are issued from your deployment's settings UI; treat them like secrets.",
+          "Use a developer API key with the `iai_` prefix. Example: `Authorization: Bearer iai_your_key_here`. Keys are issued from your deployment's settings UI; treat them like secrets.",
       },
     },
     parameters: {
@@ -624,7 +624,7 @@ To run an interview: 1. Create interview (\`POST /interviews\`), 2. Add question
             example: {
               error: {
                 code: "UNAUTHORIZED",
-                message: "Missing or invalid API key. Use: Authorization: Bearer dlv_xxx",
+                message: "Missing or invalid API key. Use: Authorization: Bearer iai_xxx",
               },
             },
           },

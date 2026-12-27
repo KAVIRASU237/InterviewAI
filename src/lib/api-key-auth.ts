@@ -1,4 +1,5 @@
 import { checkRateLimit } from "@/lib/api-rate-limit";
+import { API_KEY_PREFIX } from "@/lib/constants";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { filterAccessibleProjectIds } from "@/server/trpc";
 
@@ -12,13 +13,13 @@ export async function validateApiKey(
   request: Request,
 ): Promise<ApiKeyAuth | Response> {
   const auth = request.headers.get("authorization");
-  if (!auth?.startsWith("Bearer dlv_")) {
+  if (!auth?.startsWith(`Bearer ${API_KEY_PREFIX}`)) {
     return Response.json(
       {
         error: {
           code: "UNAUTHORIZED",
           message:
-            "Missing or invalid API key. Use: Authorization: Bearer dlv_xxx",
+            `Missing or invalid API key. Use: Authorization: Bearer ${API_KEY_PREFIX}xxx`,
         },
       },
       { status: 401 },

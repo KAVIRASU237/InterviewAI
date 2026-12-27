@@ -234,7 +234,7 @@ OPENAI_MODEL=llama-3.3-70b-versatile
 |--------|----------|----------------|
 | **App Router** | `src/app/` | Pages and layouts: `(auth)`, `(dashboard)`, `(docs)`, `i/` public interview links, `practice/`. |
 | **tRPC Routers** | `src/server/routers/` | Typed API layer for interviews, sessions, analysis, organizations, projects, candidates, access control. |
-| **REST API (v1)** | `src/app/api/v1/` | Programmatic interview management — CRUD, publish, usage. `dlv_` API keys with rate limiting. OpenAPI 3.1 at `/api/v1/openapi.json`. |
+| **REST API (v1)** | `src/app/api/v1/` | Programmatic interview management — CRUD, publish, usage. `iai_` API keys with rate limiting. OpenAPI 3.1 at `/api/v1/openapi.json`. |
 | **AI Provider Factory** | `src/lib/ai/client.ts` | Single OpenAI-compatible factory (NIM/OpenAI/Groq/Ollama) with timeouts, retry/backoff, and per-task model selection. |
 | **Avatar Adapter** | `src/lib/avatar/provider.ts` | Provider-agnostic video-avatar adapter (`local`, `did`, `fal`, `tavus`, `heygen`). |
 | **Video Avatar** | `src/components/session/VideoAvatarPanel.tsx` | Real-time lip-synced browser avatar with blinking, idle motion, and state glow rings. |
@@ -293,7 +293,7 @@ InterviewAI includes a full REST API for programmatic access to interviews, ques
 All API requests require a developer API key in the `Authorization` header:
 
 ```
-Authorization: Bearer dlv_your_key_here
+Authorization: Bearer iai_your_key_here
 ```
 
 Create and manage API keys from **Settings > API Keys** in the dashboard.
@@ -325,19 +325,19 @@ API requests are rate-limited to 60 requests per minute per API key. Exceeded re
 ```bash
 # Create an interview
 curl -X POST http://localhost:3000/api/v1/interviews \
-  -H "Authorization: Bearer dlv_your_key" \
+  -H "Authorization: Bearer iai_your_key" \
   -H "Content-Type: application/json" \
   -d '{"title": "Backend Engineer Screen", "voiceEnabled": true}'
 
 # Add questions
 curl -X POST http://localhost:3000/api/v1/interviews/{id}/questions \
-  -H "Authorization: Bearer dlv_your_key" \
+  -H "Authorization: Bearer iai_your_key" \
   -H "Content-Type: application/json" \
   -d '[{"text": "Describe your experience with distributed systems"}]'
 
 # Publish and get shareable link
 curl -X POST http://localhost:3000/api/v1/interviews/{id}/publish \
-  -H "Authorization: Bearer dlv_your_key"
+  -H "Authorization: Bearer iai_your_key"
 ```
 
 ---

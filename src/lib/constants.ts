@@ -1,3 +1,5 @@
+export const API_KEY_PREFIX = "iai_";
+
 export const LANGUAGES = [
   { value: "en", label: "English" },
   { value: "es", label: "Spanish" },

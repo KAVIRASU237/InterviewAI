@@ -1,7 +1,6 @@
 /**
- * Volcengine S2S (Speech-to-Speech) binary protocol implementation.
- * Ported from the official Python reference:
- *   https://github.com/MarkShawn2020/volcengine-s2s-demo-py
+ * Volcengine S2S (Speech-to-Speech) binary protocol helpers for the voice relay.
+ * Handles message framing, gzip payloads, and server event decoding.
  */
 import { gzipSync, gunzipSync } from "zlib";
 

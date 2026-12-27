@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { router, protectedProcedure } from "../trpc";
+import { API_KEY_PREFIX } from "@/lib/constants";
 import { nanoid } from "@/lib/id";
 import { TRPCError } from "@trpc/server";
 
@@ -21,7 +22,7 @@ export const apiKeyRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      const key = `dlv_${nanoid(32)}`;
+      const key = `${API_KEY_PREFIX}${nanoid(32)}`;
 
       const { data: apiKey, error } = await ctx.supabase
         .from("api_keys")

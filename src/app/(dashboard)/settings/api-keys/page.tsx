@@ -33,18 +33,18 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
+import { API_KEY_PREFIX } from "@/lib/constants";
 import { trpc } from "@/lib/trpc/client";
 import { Ban, Copy, ExternalLink, Loader2, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 function maskApiKey(key: string) {
-  const prefix = "dlv_";
-  if (!key.startsWith(prefix)) {
+  if (!key.startsWith(API_KEY_PREFIX)) {
     return `${key.slice(0, 8)}...`;
   }
-  const secret = key.slice(prefix.length);
-  return `${prefix}${secret.slice(0, 8)}...`;
+  const secret = key.slice(API_KEY_PREFIX.length);
+  return `${API_KEY_PREFIX}${secret.slice(0, 8)}...`;
 }
 
 function formatDate(value: string | null, neverLabel: string) {
